@@ -1,0 +1,417 @@
+<title>Lernhäppchen</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: one reading column (~44rem), sticky header with topic switch; each topic tints the page with its own accent. */
+:root {
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --sunken: #eceff3;
+  --fg: #18202b;
+  --muted: #5a6474;
+  --line: #d9dee6;
+  --code-bg: #f0f2f5;
+  --vhdl: #0d7a5f;        /* Signalgrün wie im Wellenform-Viewer */
+  --vhdl-soft: #dcf1ea;
+  --ra: #a4520f;          /* Ocker wie eine Leiterplatte */
+  --ra-soft: #f8e9d9;
+  --good: #1d7f43;
+  --warn: #a3620a;
+  --bad: #b3261e;
+  --accent: var(--muted);
+  --accent-soft: var(--sunken);
+  --f-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --r: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12161c; --surface: #1a2028; --sunken: #222a34; --fg: #e5e9ef; --muted: #9ba5b3; --line: #2c3540; --code-bg: #10141a;
+    --vhdl: #4cc9a0; --vhdl-soft: #16352c; --ra: #e8a25e; --ra-soft: #3a2a19;
+    --good: #5cc98a; --warn: #e3b25a; --bad: #f08a80;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12161c; --surface: #1a2028; --sunken: #222a34; --fg: #e5e9ef; --muted: #9ba5b3; --line: #2c3540; --code-bg: #10141a;
+  --vhdl: #4cc9a0; --vhdl-soft: #16352c; --ra: #e8a25e; --ra-soft: #3a2a19;
+  --good: #5cc98a; --warn: #e3b25a; --bad: #f08a80;
+  color-scheme: dark;
+}
+body[data-topic="vhdl"] { --accent: var(--vhdl); --accent-soft: var(--vhdl-soft); }
+body[data-topic="ra"] { --accent: var(--ra); --accent-soft: var(--ra-soft); }
+
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--bg); color: var(--fg); font: 16px/1.6 var(--f-body); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+a { color: var(--accent); text-underline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+button { font: inherit; color: inherit; }
+
+/* Header */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); }
+.top-in { max-width: 46rem; margin: 0 auto; padding-block: 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.brand { font: 700 1.05rem/1 var(--f-display); color: var(--fg); text-decoration: none; letter-spacing: -0.01em; display: flex; align-items: center; gap: 8px; margin-right: auto; }
+.brand-mark { width: 22px; height: 22px; border-radius: 6px; background: linear-gradient(135deg, var(--vhdl) 0 50%, var(--ra) 50% 100%); flex: none; }
+.switch { display: flex; background: var(--sunken); border-radius: 999px; padding: 3px; gap: 2px; }
+.switch a { text-decoration: none; color: var(--muted); font: 600 0.85rem/1 var(--f-display); padding: 8px 14px; border-radius: 999px; white-space: nowrap; }
+.switch a.on[data-t="vhdl"] { background: var(--vhdl); color: var(--surface); }
+.switch a.on[data-t="ra"] { background: var(--ra); color: var(--surface); }
+
+main { max-width: 46rem; margin: 0 auto; padding-block: 20px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--f-display); line-height: 1.2; text-wrap: balance; letter-spacing: -0.015em; }
+h1 { font-size: 1.75rem; margin: 0.2em 0 0.4em; }
+h2 { font-size: 1.2rem; margin: 1.8em 0 0.5em; }
+h3 { font-size: 1.05rem; }
+.eyebrow { font: 600 0.75rem/1.3 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.muted { color: var(--muted); }
+
+/* Landing */
+.hero { padding-block: 12px 8px; }
+.hero h1 { font-size: 2rem; }
+.topics { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); margin-top: 18px; }
+.tcard { display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; border-top: 4px solid var(--tc); }
+.tcard[data-t="vhdl"] { --tc: var(--vhdl); }
+.tcard[data-t="ra"] { --tc: var(--ra); }
+.tcard h2 { margin: 0; font-size: 1.3rem; }
+.tcard .go { margin-top: auto; font: 600 0.9rem var(--f-display); color: var(--tc); }
+.bar { height: 6px; background: var(--sunken); border-radius: 999px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--tc, var(--accent)); border-radius: 999px; }
+.note { font-size: 0.9rem; color: var(--muted); margin-top: 22px; }
+
+/* Topic home */
+.progress-row { display: flex; align-items: center; gap: 12px; margin: 10px 0 4px; font: 500 0.9rem var(--f-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.progress-row .bar { flex: 1; }
+.cta { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: var(--surface); text-decoration: none; font: 600 0.95rem var(--f-display); padding: 11px 16px; border-radius: 8px; margin-top: 12px; border: 0; cursor: pointer; }
+.block { margin-top: 26px; }
+.block h2 { margin: 0 0 8px; display: flex; gap: 8px; align-items: baseline; }
+.block h2 .n { font: 500 0.8rem var(--f-mono); color: var(--muted); margin-left: auto; }
+.list { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.row { display: grid; grid-template-columns: 3rem 1fr auto; gap: 10px; align-items: center; padding: 11px 14px; text-decoration: none; color: var(--fg); border-top: 1px solid var(--line); }
+.row:first-child { border-top: 0; }
+.row:hover { background: var(--accent-soft); }
+.code { font: 600 0.8rem var(--f-mono); color: var(--accent); }
+.row .t { font-weight: 600; line-height: 1.3; }
+.row .s { font-size: 0.85rem; color: var(--muted); line-height: 1.35; }
+.row .txt { min-width: 0; }
+.check { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; font-size: 0.75rem; color: transparent; }
+.row.done .check { background: var(--good); border-color: var(--good); color: var(--surface); }
+.row.done .t { color: var(--muted); }
+.star { color: var(--warn); font-size: 0.8rem; }
+.tools { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+.tool { display: flex; gap: 12px; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; text-decoration: none; color: var(--fg); }
+.tool .ic { font-size: 1.3rem; line-height: 1; }
+.tool .t { font-weight: 600; }
+.tool .s { font-size: 0.85rem; color: var(--muted); line-height: 1.35; }
+.tool.primary { border-color: var(--accent); background: var(--accent-soft); }
+details.fold { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 4px 16px; margin-top: 14px; }
+details.fold > summary { cursor: pointer; font: 600 0.95rem var(--f-display); padding: 10px 0; }
+.planned { font-size: 0.92rem; }
+
+/* Lesson */
+.crumbs { font-size: 0.85rem; color: var(--muted); display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.crumbs a { color: var(--muted); }
+.lesson-head { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+.chip { font: 500 0.78rem var(--f-mono); padding: 3px 8px; border-radius: 999px; background: var(--sunken); color: var(--muted); white-space: nowrap; }
+.chip.accent { background: var(--accent-soft); color: var(--accent); }
+.md { overflow-wrap: anywhere; }
+.md h2 { font-size: 1.1rem; }
+.md p, .md li { max-width: 68ch; }
+.md table { border-collapse: collapse; font-size: 0.92rem; margin: 10px 0; display: block; overflow-x: auto; max-width: 100%; }
+.md th, .md td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
+.md th { background: var(--sunken); font-weight: 600; }
+
+.md td code, .row .s code { white-space: nowrap; }
+.row .s code { font: 0.85em var(--f-mono); }
+.md code { font-family: var(--f-mono); font-size: 0.88em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+.md pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; overflow-x: auto; font-size: 0.85rem; line-height: 1.5; margin: 10px 0 4px; }
+.md pre code { background: none; padding: 0; font-size: inherit; }
+.md blockquote { margin: 12px 0; padding: 4px 14px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 6px 6px 0; }
+.md details { border: 1px solid var(--line); border-radius: 8px; padding: 2px 14px; margin: 14px 0; background: var(--surface); }
+.md details > summary { cursor: pointer; font-weight: 600; padding: 10px 0; color: var(--good); }
+.md details[open] { border-color: var(--good); }
+.md hr { border: 0; border-top: 1px solid var(--line); margin: 20px 0; }
+.deadlink { text-decoration: underline dotted; }
+.runbtn { display: inline-flex; gap: 6px; align-items: center; font: 600 0.8rem var(--f-display); color: var(--accent); background: none; border: 1px solid var(--accent); border-radius: 6px; padding: 5px 10px; margin: 2px 0 12px; cursor: pointer; }
+.lesson-foot { display: flex; flex-direction: column; gap: 12px; margin-top: 30px; border-top: 1px solid var(--line); padding-top: 18px; }
+.donebtn { align-self: flex-start; display: inline-flex; gap: 8px; align-items: center; background: var(--surface); border: 1.5px solid var(--good); color: var(--good); font: 600 0.95rem var(--f-display); padding: 10px 16px; border-radius: 8px; cursor: pointer; }
+.donebtn.on { background: var(--good); color: var(--surface); }
+.pager { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pager a { display: flex; flex-direction: column; gap: 2px; text-decoration: none; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; min-width: 0; }
+.pager a.next { text-align: right; grid-column: 2; }
+.pager small { color: var(--muted); font-size: 0.78rem; }
+.pager b { font-weight: 600; font-size: 0.9rem; line-height: 1.3; }
+
+/* Simulator */
+.sim-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0 8px; }
+.sim-bar select { font: 0.9rem var(--f-body); color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; min-width: 0; max-width: 100%; }
+.sim-bar .grow { flex: 1 1 12rem; }
+#editor { width: 100%; min-height: 18rem; box-sizing: border-box; resize: vertical; font: 0.88rem/1.55 var(--f-mono); color: var(--fg); background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px; tab-size: 8; white-space: pre; overflow-x: auto; }
+#editor:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.errors { border: 1px solid var(--bad); color: var(--bad); border-radius: 8px; padding: 10px 14px; margin-top: 12px; font-size: 0.9rem; }
+.errors div { font-family: var(--f-mono); font-size: 0.85rem; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: 8px; margin-top: 14px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.stat b { display: block; font: 600 1.35rem/1.1 var(--f-display); font-variant-numeric: tabular-nums; }
+.stat span { font-size: 0.78rem; color: var(--muted); }
+.stat.hl { border-color: var(--accent); background: var(--accent-soft); }
+.loops { margin-top: 10px; font-size: 0.92rem; }
+.loops code { font-family: var(--f-mono); }
+.endline { font-size: 0.85rem; color: var(--muted); margin-top: 8px; }
+.warnline { font-size: 0.85rem; color: var(--warn); }
+.sim-sec { margin-top: 18px; }
+.sim-sec h3 { margin: 0 0 8px; }
+.scroll { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+table.trace { border-collapse: collapse; width: 100%; font-size: 0.82rem; }
+table.trace th, table.trace td { padding: 5px 10px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+table.trace th { position: sticky; top: 0; background: var(--sunken); font-weight: 600; }
+table.trace td.num { font: 0.8rem var(--f-mono); color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+table.trace td.ins { font-family: var(--f-mono); }
+table.trace tr.bubble td { color: var(--warn); font-style: italic; background: var(--sunken); }
+.pen { display: inline-block; font: 600 0.72rem var(--f-mono); color: var(--bad); border: 1px solid var(--bad); border-radius: 4px; padding: 0 5px; margin-left: 6px; }
+.regs { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 6px; }
+.reg { display: flex; justify-content: space-between; gap: 8px; font: 0.8rem var(--f-mono); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; font-variant-numeric: tabular-nums; }
+.reg.zero { opacity: 0.45; }
+.reg.chg { border-color: var(--accent); background: var(--accent-soft); }
+.reg em { font-style: normal; color: var(--muted); }
+.acc { display: flex; flex-wrap: wrap; gap: 5px; }
+.acc span { font: 0.78rem var(--f-mono); padding: 2px 7px; border-radius: 4px; background: var(--sunken); }
+.acc span.w { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.help { font-size: 0.88rem; }
+
+@media (max-width: 30rem) {
+  h1 { font-size: 1.5rem; }
+  .hero h1 { font-size: 1.65rem; }
+  .row { grid-template-columns: 2.6rem 1fr auto; padding: 11px 12px; }
+  .switch a { padding: 8px 11px; }
+  .brand-text { display: none; }
+  .top-in { flex-wrap: nowrap; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .row, .tool, .pager a, .cta, .donebtn { transition: background-color .15s, border-color .15s; }
+}
+</style>
+
+<header class="top"><div class="top-in">
+  <a class="brand" href="#start"><span class="brand-mark" aria-hidden="true"></span><span class="brand-text">Lernhäppchen</span></a>
+  <nav class="switch" id="switch" aria-label="Thema wählen"></nav>
+</div></header>
+<main id="main"></main>
+
+<script type="application/json" id="data">/*__DATA__*/</script>
+<script>/*__SIM__*/</script>
+<script>
+(function () {
+  'use strict';
+  var DATA = JSON.parse(document.getElementById('data').textContent);
+  var main = document.getElementById('main');
+  var TOPIC = {}; DATA.topics.forEach(function (t) { TOPIC[t.id] = t; });
+
+  // ---------- Fortschritt (nur in diesem Browser) ----------
+  var done = {};
+  try { done = JSON.parse(localStorage.getItem('lh-done') || '{}') || {}; } catch (e) { done = {}; }
+  function saveDone() { try { localStorage.setItem('lh-done', JSON.stringify(done)); } catch (e) {} }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function lessons(t) { var a = []; t.blocks.forEach(function (b) { b.lessons.forEach(function (l) { l.block = b; a.push(l); }); }); return a; }
+  function count(t) { var all = lessons(t); var d = all.filter(function (l) { return done[l.id]; }).length; return { d: d, n: all.length }; }
+
+  // ---------- Kopfzeile ----------
+  function renderSwitch(active) {
+    document.getElementById('switch').innerHTML = DATA.topics.map(function (t) {
+      return '<a href="#' + t.id + '" data-t="' + t.id + '" class="' + (t.id === active ? 'on' : '') + '"' + (t.id === active ? ' aria-current="page"' : '') + '>' + esc(t.name) + '</a>';
+    }).join('');
+  }
+
+  // ---------- Seiten ----------
+  function viewStart() {
+    var cards = DATA.topics.map(function (t) {
+      var c = count(t), pct = c.n ? Math.round(100 * c.d / c.n) : 0;
+      var next = lessons(t).find(function (l) { return !done[l.id]; });
+      return '<a class="tcard" data-t="' + t.id + '" href="#' + t.id + '">' +
+        '<span class="eyebrow" style="color:var(--tc)">' + esc(t.long) + '</span>' +
+        '<h2>' + esc(t.name) + '</h2>' +
+        '<div class="progress-row" style="margin:0"><div class="bar"><i style="width:' + pct + '%"></i></div><span>' + c.d + ' / ' + c.n + '</span></div>' +
+        '<span class="muted" style="font-size:.9rem">' + (next ? 'Als Nächstes: ' + esc(next.code) + ' · ' + esc(next.title) : 'Alle Häppchen erledigt 🎉') + '</span>' +
+        '<span class="go">Öffnen →</span></a>';
+    }).join('');
+    return '<section class="hero"><span class="eyebrow" style="color:var(--muted)">Klausurvorbereitung · Uni Stuttgart</span>' +
+      '<h1>Zwei Fächer, Häppchen für Häppchen.</h1>' +
+      '<p class="muted">Jedes Häppchen dauert 4–6 Minuten: Ziel, Erklärung, Aufgabe, Lösung und wo es in der Klausur vorkam. Passt in jede Bahnfahrt.</p></section>' +
+      '<div class="topics">' + cards + '</div>' +
+      '<p class="note">Dein Fortschritt wird nur in diesem Browser gespeichert.</p>';
+  }
+
+  function viewTopic(t) {
+    var c = count(t), pct = c.n ? Math.round(100 * c.d / c.n) : 0;
+    var next = lessons(t).find(function (l) { return !done[l.id]; });
+    var h = '<span class="eyebrow">' + esc(t.long) + '</span><h1>' + esc(t.name) + ' in Häppchen</h1>' +
+      '<div class="progress-row"><div class="bar"><i style="width:' + pct + '%;background:var(--accent)"></i></div><span>' + c.d + ' / ' + c.n + ' erledigt</span></div>' +
+      (next ? '<a class="cta" href="#' + next.id + '">' + (c.d ? 'Weiter mit ' : 'Los geht’s mit ') + esc(next.code) + ' · ' + esc(next.title) + ' →</a>' : '') +
+      (t.intro ? '<details class="fold"><summary>So funktioniert’s</summary><div class="md">' + t.intro + '</div></details>' : '');
+    t.blocks.forEach(function (b) {
+      var bd = b.lessons.filter(function (l) { return done[l.id]; }).length;
+      h += '<section class="block"><h2><span aria-hidden="true">' + b.icon + '</span>' + esc(b.title) + '<span class="n">' + bd + '/' + b.lessons.length + '</span></h2><div class="list">' +
+        b.lessons.map(function (l) {
+          return '<a class="row' + (done[l.id] ? ' done' : '') + '" href="#' + l.id + '"><span class="code">' + esc(l.code) + '</span>' +
+            '<span class="txt"><div class="t">' + esc(l.title) + (l.star ? ' <span class="star" title="kommt fast jedes Jahr dran">⭐</span>' : '') + '</div><div class="s">' + esc(l.sub) + (l.minutes ? ' · ' + l.minutes + ' min' : '') + '</div></span>' +
+            '<span class="check" aria-label="' + (done[l.id] ? 'erledigt' : 'offen') + '">✓</span></a>';
+        }).join('') + '</div></section>';
+    });
+    var tools = '';
+    if (t.sim) tools += '<a class="tool primary" href="#' + t.id + '-sim"><span class="ic" aria-hidden="true">▶</span><span><div class="t">IKR-RISC-II-Simulator</div><div class="s">Programme eintippen, ausführen, Takte zählen</div></span></a>';
+    t.pages.forEach(function (p) { tools += '<a class="tool" href="#' + p.id + '"><span class="ic" aria-hidden="true">' + p.icon + '</span><span><div class="t">' + esc(p.title) + '</div><div class="s">' + esc(p.sub) + '</div></span></a>'; });
+    if (tools) h += '<section class="block"><h2>Werkzeuge</h2><div class="tools">' + tools + '</div></section>';
+    if (t.planned) h += '<details class="fold planned"><summary>🔜 Als Nächstes geplant</summary><div class="md">' + t.planned + '</div></details>';
+    return h;
+  }
+
+  function viewLesson(t, l) {
+    var all = lessons(t), i = all.indexOf(l), prev = all[i - 1], next = all[i + 1];
+    var h = '<div class="crumbs"><a href="#' + t.id + '">' + esc(t.name) + '</a><span>›</span><span>' + l.block.icon + ' ' + esc(l.block.title) + '</span></div>' +
+      '<h1>' + esc(l.title) + '</h1><div class="lesson-head"><span class="chip accent">' + esc(l.code) + '</span>' +
+      (l.minutes ? '<span class="chip">⏱ ' + l.minutes + ' min</span>' : '') + (l.star ? '<span class="chip">⭐ Klausur-Favorit</span>' : '') + '</div>' +
+      '<div class="md" id="lesson-md">' + l.html + '</div>' +
+      '<div class="lesson-foot"><button class="donebtn' + (done[l.id] ? ' on' : '') + '" id="donebtn" type="button">' + (done[l.id] ? '✓ Erledigt' : 'Als erledigt markieren') + '</button>' +
+      '<div class="pager">' + (prev ? '<a href="#' + prev.id + '"><small>← zurück</small><b>' + esc(prev.code) + ' · ' + esc(prev.title) + '</b></a>' : '') +
+      (next ? '<a class="next" href="#' + next.id + '"><small>weiter →</small><b>' + esc(next.code) + ' · ' + esc(next.title) + '</b></a>' : '') + '</div></div>';
+    return h;
+  }
+
+  function viewPage(t, p) {
+    return '<div class="crumbs"><a href="#' + t.id + '">' + esc(t.name) + '</a><span>›</span><span>Werkzeuge</span></div>' +
+      '<h1>' + p.icon + ' ' + esc(p.title) + '</h1><div class="md">' + p.html + '</div>';
+  }
+
+  function afterLesson(t, l) {
+    var b = document.getElementById('donebtn');
+    b.addEventListener('click', function () {
+      if (done[l.id]) delete done[l.id]; else done[l.id] = true;
+      saveDone();
+      b.classList.toggle('on', !!done[l.id]);
+      b.textContent = done[l.id] ? '✓ Erledigt' : 'Als erledigt markieren';
+    });
+    if (t.sim) addRunButtons(document.getElementById('lesson-md'));
+  }
+  function addRunButtons(root) {
+    root.querySelectorAll('pre > code.language-ikr').forEach(function (code) {
+      var btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'runbtn'; btn.textContent = '▶ Im Simulator öffnen';
+      btn.addEventListener('click', function () { SIM.load(code.textContent, true); location.hash = 'ra-sim'; });
+      code.parentNode.insertAdjacentElement('afterend', btn);
+    });
+  }
+
+  // ---------- Simulator ----------
+  var SIM = (function () {
+    var el = null, editor, out, exSel, modeSel;
+    var DEFAULT = (DATA.examples.find(function (e) { return e.file === 'betragssumme.s'; }) || DATA.examples[0] || { src: '' }).src;
+    function build() {
+      el = document.createElement('div');
+      el.innerHTML = '<div class="crumbs"><a href="#ra">Rechnerarchitektur</a><span>›</span><span>Werkzeuge</span></div>' +
+        '<h1>IKR-RISC-II-Simulator</h1>' +
+        '<p class="muted help">Programm eintippen oder ein Beispiel laden, dann <b>Ausführen</b>. Startwerte setzt du mit <code>.reg r1 = $100, r2 = 4</code> und <code>.mem $100: 1, 2, -5</code>. <code>jmp r31</code> beendet das Programm.</p>' +
+        '<div class="sim-bar"><select id="ex" class="grow" aria-label="Beispiel laden"><option value="">Beispiel laden …</option>' +
+        DATA.examples.map(function (e, i) { return '<option value="' + i + '">' + esc(e.file) + ' – ' + esc(e.label) + '</option>'; }).join('') + '</select>' +
+        '<select id="mode" aria-label="Sprungbehandlung"><option value="none">ohne Sprungvorhersage (Canceling Branches)</option><option value="ideal">ideale Sprungvorhersage</option></select>' +
+        '<button class="cta" id="run" type="button" style="margin:0">▶ Ausführen</button></div>' +
+        '<textarea id="editor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Programmtext"></textarea>' +
+        '<div id="out"></div>';
+      editor = el.querySelector('#editor'); out = el.querySelector('#out'); exSel = el.querySelector('#ex'); modeSel = el.querySelector('#mode');
+      editor.value = store('lh-sim-src') || DEFAULT;
+      modeSel.value = store('lh-sim-mode') || 'none';
+      editor.addEventListener('input', function () { store('lh-sim-src', editor.value); });
+      editor.addEventListener('keydown', function (e) {
+        if (e.key === 'Tab') { e.preventDefault(); var s = editor.selectionStart; editor.setRangeText('\t', s, editor.selectionEnd, 'end'); store('lh-sim-src', editor.value); }
+        if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); run(); }
+      });
+      exSel.addEventListener('change', function () { if (exSel.value !== '') { load(DATA.examples[+exSel.value].src, true); exSel.value = ''; } });
+      modeSel.addEventListener('change', function () { store('lh-sim-mode', modeSel.value); if (out.innerHTML) run(); });
+      el.querySelector('#run').addEventListener('click', run);
+      run();
+    }
+    function load(src, autorun) { if (!el) build(); editor.value = src.replace(/\n$/, ''); store('lh-sim-src', editor.value); if (autorun) run(); }
+    function fmt(v) { return v < 0 || v > 255 ? v + ' <em>' + IKR.hex(v) + '</em>' : String(v) + ' <em>' + IKR.hex(v) + '</em>'; }
+    function run() {
+      var p = IKR.parse(editor.value);
+      if (p.errors.length) {
+        out.innerHTML = '<div class="errors"><b>Das Programm hat Fehler:</b>' + p.errors.map(function (e) { return '<div>Zeile ' + e.line + ': ' + esc(e.message) + '</div>'; }).join('') + '</div>';
+        return;
+      }
+      var r = IKR.run(p, { branch: modeSel.value });
+      var s = r.stats, h = '';
+      if (r.error) h += '<div class="errors">' + esc(r.error) + '</div>';
+      h += '<div class="stats">' +
+        '<div class="stat"><b>' + s.instructions + '</b><span>Befehle ausgeführt</span></div>' +
+        '<div class="stat"><b>' + s.bubbles + '</b><span>RAL-Bubbles</span></div>' +
+        '<div class="stat"><b>' + s.penalty + '</b><span>Straftakte (Sprünge)</span></div>' +
+        '<div class="stat hl"><b>' + s.cycles + '</b><span>Takte gesamt (+4 Auslauf)</span></div></div>';
+      var loops = Object.keys(r.loops);
+      if (loops.length) h += '<div class="loops">' + loops.map(function (l) { return '⟳ Takte pro Durchlauf von <code>' + esc(l) + '</code>: <b>' + r.loops[l].join(', ') + '</b>'; }).join('<br>') + '</div>';
+      h += '<div class="endline">' + esc(r.endReason || '') + '</div>';
+      r.warnings.forEach(function (w) { h += '<div class="warnline">⚠ ' + esc(w) + '</div>'; });
+      // Register
+      var init = new Array(32).fill(0); init[31] = IKR.HALT | 0; Object.keys(p.regs).forEach(function (k) { init[k] = p.regs[k]; });
+      h += '<section class="sim-sec"><h3>Register am Ende</h3><div class="regs">' + r.regs.map(function (v, i) {
+        var val = (i === 31 && (v >>> 0) === IKR.HALT) ? '<em>Ende</em>' : fmt(v);
+        return '<div class="reg' + (v === 0 ? ' zero' : '') + (v !== init[i] ? ' chg' : '') + '"><span>r' + i + '</span><span>' + val + '</span></div>';
+      }).join('') + '</div></section>';
+      // Speicher
+      if (r.accesses.length) {
+        h += '<section class="sim-sec"><h3>Datenspeicherzugriffe (' + r.accesses.length + ')</h3><div class="acc">' + r.accesses.map(function (a) {
+          return '<span class="' + (a.rw === 'W' ? 'w' : '') + '">' + a.rw + ' ' + IKR.adr(a.addr) + '</span>';
+        }).join('') + '</div></section>';
+      }
+      if (r.mem.length) {
+        h += '<section class="sim-sec"><h3>Speicher</h3><div class="scroll"><table class="trace"><thead><tr><th>Adresse</th><th>vorher</th><th>nachher</th></tr></thead><tbody>' +
+          r.mem.map(function (m) { return '<tr><td class="num" style="text-align:left">' + IKR.adr(m.addr) + '</td><td class="num">' + (m.before === undefined ? '–' : m.before) + '</td><td class="num"' + (m.before !== m.after ? ' style="color:var(--accent);font-weight:600"' : '') + '>' + (m.after === undefined ? '–' : m.after) + '</td></tr>'; }).join('') + '</tbody></table></div></section>';
+      }
+      // Ablauf
+      var LIMIT = 400, rows = '';
+      r.trace.slice(0, LIMIT).forEach(function (t) {
+        t.notes.filter(function (n) { return n.kind === 'bubble'; }).forEach(function (n) {
+          rows += '<tr class="bubble"><td class="num"></td><td class="num"></td><td class="ins">nop</td><td>' + esc(n.text) + '</td></tr>';
+        });
+        var pen = t.notes.filter(function (n) { return n.kind === 'penalty'; }).map(function (n) { return '<span class="pen">' + esc(n.text) + '</span>'; }).join('');
+        rows += '<tr><td class="num">' + t.cycle + '</td><td class="num">' + t.line + '</td><td class="ins">' + esc(t.src) + '</td><td>' + esc(t.effects.join(' · ')) + pen + '</td></tr>';
+      });
+      h += '<section class="sim-sec"><h3>Ablauf Befehl für Befehl</h3><p class="muted help" style="margin-top:0">Takt = Takt, in dem der Befehl in die Pipeline (IF) geht.</p><div class="scroll" style="max-height:28rem"><table class="trace"><thead><tr><th>Takt</th><th>Zeile</th><th>Befehl</th><th>Wirkung</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+        (r.trace.length > LIMIT ? '<p class="muted help">… nur die ersten ' + LIMIT + ' von ' + r.trace.length + ' Befehlen gezeigt.</p>' : '') + '</section>';
+      out.innerHTML = h;
+    }
+    return { el: function () { if (!el) build(); return el; }, load: load };
+  })();
+
+  // ---------- Routing ----------
+  function route() {
+    var h = decodeURIComponent(location.hash.replace(/^#/, ''));
+    if (!h || h === 'start') {
+      var last = store('lh-topic');
+      if (!h && last && TOPIC[last]) { location.replace('#' + last); return; }
+      document.body.dataset.topic = ''; renderSwitch(null); main.innerHTML = viewStart(); window.scrollTo(0, 0); return;
+    }
+    var m = /^([a-z]+)(?:-(.+))?$/.exec(h), t = m && TOPIC[m[1]];
+    if (!t) { location.replace('#start'); return; }
+    store('lh-topic', t.id);
+    document.body.dataset.topic = t.id; renderSwitch(t.id);
+    var sub = m[2];
+    main.innerHTML = '';
+    if (!sub) { main.innerHTML = viewTopic(t); }
+    else if (sub === 'sim' && t.sim) { main.appendChild(SIM.el()); }
+    else {
+      var l = lessons(t).find(function (x) { return x.code === sub; });
+      var p = t.pages.find(function (x) { return x.id === t.id + '-' + sub; });
+      if (l) { main.innerHTML = viewLesson(t, l); afterLesson(t, l); document.title = l.code + ' · ' + l.title + ' – Lernhäppchen'; window.scrollTo(0, 0); return; }
+      else if (p) { main.innerHTML = viewPage(t, p); if (t.sim) addRunButtons(main); }
+      else { location.replace('#' + t.id); return; }
+    }
+    document.title = t.name + ' – Lernhäppchen';
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
