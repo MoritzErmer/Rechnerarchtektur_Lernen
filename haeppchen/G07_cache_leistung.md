@@ -24,5 +24,14 @@ Hit-Rate = Hits / Zugriffe. Bei Befehlscaches zählt jeder geholte Befehl als Zu
 2. Hits = Zugriffe − Misses = 12 + 9 · (L − 2). Hit-Rate = (12 + 9 (L − 2)) / (16 + 9 (L − 2)) = **(9L − 6) / (9L − 2)**. Für großes L nahe 100 %: Die Schleife ist nach dem ersten Durchlauf im Cache.
 </details>
 
+## Check
+? 100 Iterationen à 8 Takte ohne Misses, insgesamt 25 Misses mit je 10 Takten Latenz. Gesamttakte?
+= 1050 ±0
+> 800 + 25 · 10
+
+? t_Hit = 1 Takt, Miss-Rate 5 %, Miss-Strafe 20 Takte. Mittlere Zugriffszeit in Takten?
+= 2 ±1 %
+> 1 + 0,05 · 20
+
 ## Klausur
 **F24 F4** (Hit-Rate in Abhängigkeit von L), **F26 A2 F8** (Ausführungszeit mit 11 Takten Miss-Latenz).

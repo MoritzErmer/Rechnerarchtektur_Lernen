@@ -32,6 +32,15 @@ Ein Cache hat 4096 Wörter Kapazität und 16 Wörter pro Zeile, Adressen sind 32
 3. $188F0 … $18917: Index $8F (Offset 0–F), $90 (ganz), $91 (Offset 0–7). Also **3 Zeilen**: $8F, $90, $91, jeweils Tag $00018.
 </details>
 
+## Check
+? Direct-Mapped, 2048 Wörter Kapazität, 4 Wörter pro Zeile, 32-Bit-Adressen (wortadressiert). Wie viele Index-Bits?
+= 9 ±0
+> 2048 / 4 = 512 Zeilen → log₂ 512 = 9
+
+? Gleicher Cache. Wie viele Tag-Bits?
+= 21 ±0
+> 32 − 9 (Index) − 2 (Offset)
+
 ## Klausur
 **F24 F2/F3/F5** (Zeilen, Feldbreiten, Index und Tag von Programm und Daten), **F26 A2 F5**, F25 F6.
 

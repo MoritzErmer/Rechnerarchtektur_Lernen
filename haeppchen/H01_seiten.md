@@ -28,5 +28,15 @@ Seiten haben 1024 Wörter, virtuelle Adressen 32 Bit. Die Seitentabelle enthält
 3. $900 = Seite 2 → nicht im Speicher → **Page Fault**.
 </details>
 
+## Check
+? 32-Bit-virtuelle Adressen, Seiten mit 2¹² Wörtern. Wie viele Bits hat die Seitennummer?
+= 20 ±0
+> 32 − 12 Offset-Bits
+
+? Was bleibt bei der Adressumsetzung gleich?
+- [x] der Offset
+- [ ] die Seitennummer
+- [ ] die Rahmennummer
+
 ## Klausur
 Skript Kap. 2.3.1–2.3.2. Rechnen mit Seiten ist das Gegenstück zu Tag/Index/Offset (G02).

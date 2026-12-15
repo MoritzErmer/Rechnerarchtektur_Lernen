@@ -30,6 +30,18 @@ Rechne den Sprung aus F02 (Verhalten N T T T N T T N, Startzustand 00) mit dem 2
 3. 1-Bit: **6-mal** (jede Ausnahme kostet zwei Fehler, plus der Anfang). 2-Bit: **5-mal** (Zustände 01 11 10 11 11 10 11 11 10): Nach dem Einschwingen nur noch einer pro Ausnahme.
 </details>
 
+## Check
+? 2-Bit-Predictor im Zustand 01, der Sprung verzweigt. Neuer Zustand?
+- [ ] 10
+- [x] 11
+- [ ] 00
+> Laut Tabelle: 01 → verzweigt → 11.
+
+? Zustand 11, der Sprung verzweigt einmal nicht. Was wird beim nächsten Mal vorhergesagt?
+- [x] taken
+- [ ] not taken
+> 11 → 10, vorderes Bit bleibt 1.
+
 ## Klausur
 **F23 F7/F8** (2-Bit-Tabelle, Vorteil gegenüber 1 Bit), F26 F6.
 

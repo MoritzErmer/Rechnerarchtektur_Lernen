@@ -24,5 +24,14 @@ Folgerung für den Entwurf: **Den häufigen Fall schnell machen.** Genau darum g
 2. 1 / 0,6 ≈ **1,67**.
 </details>
 
+## Check
+? 80 % der Laufzeit werden um den Faktor 4 beschleunigt. Gesamtbeschleunigung S?
+= 2,5 ±1 %
+> S = 1 / (0,2 + 0,8/4) = 1 / 0,4
+
+? Gleiches f = 0,8. Maximal mögliche Beschleunigung (s → ∞)?
+= 5 ±1 %
+> S_max = 1 / (1 − f)
+
 ## Klausur
 Rechenaufgaben zu Amdahl tauchen als kurze Teilfragen auf.
