@@ -28,3 +28,29 @@ Objekte und Zeiger aus J03 (R → A, B · A → C · B → C, D · D → A · E 
 
 ## Klausur
 **F22 A2 F8–F12** (Zähler angeben, Löschen, Code zum Anpassen der Zähler).
+
+## Kurzfragen
+<details><summary>Welches Problem hat Reference Counting? (F22 A2 F9c)</summary>
+
+Speicher von zyklischen Strukturen wird nie zurückgegeben, weil die Zähler nicht auf 0 fallen.
+</details>
+
+<details><summary>Was muss Code beim Kopieren eines Zeigers tun?</summary>
+
+Zähler des neuen Ziels erhöhen (wenn nicht Null-Zeiger), Zähler des alten Ziels erniedrigen und bei 0 das Objekt löschen.
+</details>
+
+<details><summary>Was muss man bei Deferred Reference Counting beachten, wenn ein Zähler 0 wird? (F22 A2 F12b)</summary>
+
+Das Objekt darf erst gelöscht werden, wenn auch Stapel und Registersatz keine Referenz mehr darauf enthalten.
+</details>
+
+<details><summary>Vorteil und Nachteil von Copying Collection?</summary>
+
+Vorteil: Heap danach kompakt, Aufwand nur für lebende Objekte. Nachteil: Nur die halbe Kapazität nutzbar, Objekte werden verschoben.
+</details>
+
+<details><summary>Warum lohnt sich Generational Garbage Collection?</summary>
+
+Die meisten Objekte sterben jung. Häufiges Sammeln der kleinen jungen Generation gibt viel Speicher mit wenig Aufwand frei.
+</details>

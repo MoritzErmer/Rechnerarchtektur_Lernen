@@ -37,3 +37,29 @@ In Programmreihenfolge, alle Adressen schon bekannt, `r1 = r2 = $100`:
 
 ## Klausur
 **F24 F7–F18, F26 A2 F11–F17** (Store-Buffer, Forwarding, WAR/WAW über Speicher).
+
+## Kurzfragen
+<details><summary>Warum müssen Loads auf den Store-Buffer zugreifen? (F24 A1 F10a)</summary>
+
+Ältere Stores, die das zu ladende Wort überschreiben, können noch im Store-Buffer stehen und haben den Speicher (Cache) noch nicht aktualisiert.
+</details>
+
+<details><summary>Welche Store-Buffer-Einträge sind für einen Load relevant? (F24 A1 F10b)</summary>
+
+Nur Stores auf dieselbe Adresse, die älter als der Load sind. Bei mehreren der jüngste. Das Alter folgt aus den Namen bzw. der ROB-Position.
+</details>
+
+<details><summary>Wodurch behandelt der Store-Buffer WAR über Speicherworte korrekt? (F24 A1 F11)</summary>
+
+Beim Forwarding aus dem Store-Buffer werden nur ältere Stores berücksichtigt.
+</details>
+
+<details><summary>Warum reicht der Store-Buffer allein nicht? (F24 A1 F12)</summary>
+
+Ein älterer Store kann noch in einer RS warten oder seine Adresse gerade berechnen und steht noch nicht im Store-Buffer.
+</details>
+
+<details><summary>Warum müssen fehlspekulierte Loads neu ausgeführt werden, falsch vorhergesagte Sprünge aber nicht? (F26 A2 F11c)</summary>
+
+Der Sprung wurde korrekt ausgeführt, sein Ziel ist bekannt. Der Load hat einen falschen Wert geladen und muss wiederholt werden.
+</details>

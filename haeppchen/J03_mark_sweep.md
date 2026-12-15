@@ -37,3 +37,29 @@ Wurzelmenge: R. Zeiger (jeweils von links nach rechts bearbeiten): R → A, B ·
 
 ## Klausur
 **F22 A2 F4** (Mark-Phase Schritt für Schritt), F22 A2 F1/F2 (Begriffe).
+
+## Kurzfragen
+<details><summary>Was ist ein totes Objekt, was ein unerreichbares? (F22 A2 F1a)</summary>
+
+Tot: wird vom Programm sicher nicht mehr verwendet. Unerreichbar: von der Wurzelmenge aus über keinen Pfad mehr erreichbar.
+</details>
+
+<details><summary>Warum wäre es wünschenswert, tote Objekte zu erkennen, und warum geht es nicht? (F22 A2 F1b/c)</summary>
+
+Objekte sterben meist, bevor sie unerreichbar werden, und können sogar erreichbar bleiben: Man könnte Speicher früher freigeben. Dafür müsste man aber das zukünftige Programmverhalten kennen.
+</details>
+
+<details><summary>Welche Informationen über Objekte braucht jeder Garbage Collector? (F22 A2 F2)</summary>
+
+Die Größe jedes Objekts und an welchen Stellen im Objekt Zeiger stehen.
+</details>
+
+<details><summary>Warum ist ein GC für C schwierig bis unmöglich? (F22 A2 F3)</summary>
+
+Worte lassen sich nicht eindeutig als Zeiger erkennen, und Zeiger können auf beliebige Stellen in einem Objekt zeigen. Man müsste jeder Adresse den Objektanfang zuordnen können.
+</details>
+
+<details><summary>Was gehört zur Wurzelmenge?</summary>
+
+Zeiger in Registern, auf dem Stapel und in globalen Variablen.
+</details>

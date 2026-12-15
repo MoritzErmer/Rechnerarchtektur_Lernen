@@ -38,3 +38,24 @@ In welcher Stufe passiert jeweils:
 
 ## Klausur
 Grundlage für alle Fragen nach Forwarding und Straftakten.
+
+## Kurzfragen
+<details><summary>Welche fünf Stufen hat die Pipeline des IKR RISC II?</summary>
+
+IF (Fetch), DC (Decode), EX (Execute), ME (Memory), WB (Write Back).
+</details>
+
+<details><summary>Verkürzt Pipelining die Bearbeitungszeit (Latenz) eines einzelnen Befehls?</summary>
+
+Nein. Ein Befehl braucht weiterhin 5 Takte. Pipelining erhöht den **Durchsatz**: ideal wird in jedem Takt ein Befehl fertig (CPI = 1).
+</details>
+
+<details><summary>In welcher Stufe wird ein bedingter Sprung entschieden, in welcher ein bra?</summary>
+
+`beq`/`bne`/… und `jmp`/`jsr` in **EX**, `bra`/`bsr` schon in **DC** (das Ziel steht im Befehl).
+</details>
+
+<details><summary>Welche Eigenschaften eines RISC-Befehlssatzes machen Pipelining einfach?</summary>
+
+Feste Befehlslänge (1 Wort), wenige einheitliche Befehlsformate, Load/Store-Architektur (Speicherzugriff nur in ME), viele Register, einfache Adressierungsarten.
+</details>

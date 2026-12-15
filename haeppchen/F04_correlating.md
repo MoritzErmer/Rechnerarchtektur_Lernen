@@ -35,3 +35,19 @@ In Assembler springt Sprung 1 **über** die Zuweisung, wenn a ≠ 0 (entsprechen
 
 ## Klausur
 **F23 F9–F12** (genau dieser Typ: Korrelation erklären, Bits der History bestimmen).
+
+## Kurzfragen
+<details><summary>Was speichert die Global Branch History?</summary>
+
+Das Verhalten (verzweigt/nicht verzweigt) der letzten n ausgeführten bedingten Sprünge, egal welche Sprünge das waren, als n-Bit-Schieberegister.
+</details>
+
+<details><summary>Wozu dient die Global Branch History beim Correlating Predictor?</summary>
+
+Sie wählt einen von 2ⁿ Prediction-Buffern (bzw. Einträgen) aus. So bekommt ein Sprung je nach Verhalten der vorherigen Sprünge eine eigene Vorhersage.
+</details>
+
+<details><summary>Wie viel besser sind Correlating Predictors typischerweise?</summary>
+
+Laut Skript bis zu 50 % weniger Fehlvorhersagen als ein Predictor ohne Korrelation.
+</details>

@@ -30,3 +30,29 @@ Im Beispiel aus J03 nach Schritt 3 (Stapel A, C, D):
 
 ## Klausur
 **F22 A2 F5–F7** (Farben, Read- und Write-Barrier, Varianten).
+
+## Kurzfragen
+<details><summary>Was bedeutet grau beim Tri-Color-Marking?</summary>
+
+Das Objekt ist erreicht, seine Zeiger wurden aber noch nicht bearbeitet (liegt auf dem Mark-Stack).
+</details>
+
+<details><summary>Welche Invariante muss beim Tri-Color-Marking gelten?</summary>
+
+Kein schwarzes Objekt darf auf ein weißes Objekt zeigen.
+</details>
+
+<details><summary>Wie hilft eine Read Barrier? (F22 A2 F6a)</summary>
+
+Liest der Mutator eine Referenz auf ein weißes Objekt, färbt sie es grau, bevor der Mutator die Referenz sieht.
+</details>
+
+<details><summary>Welche zwei Varianten der Write Barrier gibt es, Vor- und Nachteile? (F22 A2 F6b)</summary>
+
+Ziel grau färben (konservativ, hilft dem GC, Objekt kann in diesem Zyklus nicht sterben) oder Quelle grau färben (GC muss Quelle erneut besuchen, Objekt kann im selben Zyklus noch freigegeben werden).
+</details>
+
+<details><summary>Kann der GC trotz Verletzung der Invariante korrekt abschließen? (F22 A2 F7)</summary>
+
+Ja, wenn das weiße Objekt noch über einen anderen Pfad von einem grauen Objekt aus erreichbar ist. Problematisch erst, wenn der Mutator diesen Pfad zerstört.
+</details>

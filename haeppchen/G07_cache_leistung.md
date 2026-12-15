@@ -1,6 +1,6 @@
 # G07 · Ausführungszeit mit Cache-Misses
 
-7 min · zurück: [G06](G06_drei_cs.md) · weiter: [H01](H01_seiten.md)
+7 min · zurück: [G06](G06_drei_cs.md) · weiter: [G08](G08_cache_von_hand.md)
 
 ## Ziel
 Die Laufzeit eines Programms mit Misses ausrechnen.

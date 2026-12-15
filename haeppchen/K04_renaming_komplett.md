@@ -49,3 +49,24 @@ x12  addi x12 := x5,#1
 
 ## Klausur
 Stil von **F19 F9/F10, F22 F7/F8, F23 A2 F10, F25 F13**.
+
+## Kurzfragen
+<details><summary>Was bestimmt die Takte pro Iteration im eingeschwungenen Zustand?</summary>
+
+Die längste RAW-Kette von einer Iteration zur nächsten (schleifenübergreifende Abhängigkeit), nicht die Länge des Körpers.
+</details>
+
+<details><summary>Warum verbessert Spekulation die Leistung bei einer Schleife? (F25 A1 F15b)</summary>
+
+Befehle mehrerer Iterationen können gleichzeitig bearbeitet werden, ohne auf das Ergebnis des Schleifensprungs zu warten.
+</details>
+
+<details><summary>Warum hilft Register Renaming nicht, wenn nur RAW das Scheduling begrenzt? (F25 A1 F14b)</summary>
+
+Renaming entfernt nur Namensabhängigkeiten. (Die Reservation Stations erlauben aber out-of-order-Ausführung, das kann trotzdem helfen.)
+</details>
+
+<details><summary>Wie bestimmt man, wie viele Einheiten eines Typs eine reale Implementierung mindestens braucht? (F21 A2 F8)</summary>
+
+Im idealen Schedule die maximale Anzahl dieser Befehle in einem Takt zählen (z. B. Loads und Stores, Sprünge, Befehle pro Takt dekodieren).
+</details>

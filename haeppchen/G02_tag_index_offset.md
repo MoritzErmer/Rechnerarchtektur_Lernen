@@ -34,3 +34,34 @@ Ein Cache hat 4096 Wörter Kapazität und 16 Wörter pro Zeile, Adressen sind 32
 
 ## Klausur
 **F24 F2/F3/F5** (Zeilen, Feldbreiten, Index und Tag von Programm und Daten), **F26 A2 F5**, F25 F6.
+
+## Kurzfragen
+<details><summary>Cache mit 128 Zeilen à 8 Worten, direct mapped, 32-Bit-Wortadressen: Feldbreiten? (F24 A1 F2b)</summary>
+
+Offset 3 Bit, Index 7 Bit, Tag 22 Bit.
+</details>
+
+<details><summary>Cache mit 4 Zeilen à 4 Worten, direct mapped: Feldbreiten? (F25 A1 F6c)</summary>
+
+Tag 28 Bit, Index 2 Bit, Offset 2 Bit.
+</details>
+
+<details><summary>Cache mit 8 Zeilen à 4 Worten, direct mapped: Feldbreiten? (F26 A2 F5)</summary>
+
+Tag 27 Bit, Index 3 Bit, Offset 2 Bit.
+</details>
+
+<details><summary>Was ändert sich an den Feldern, wenn derselbe Cache 2-fach satzassoziativ wird?</summary>
+
+Halb so viele Sätze: Index 1 Bit schmaler, Tag 1 Bit breiter. Offset bleibt.
+</details>
+
+<details><summary>Warum braucht ein vollassoziativer Cache keinen Index?</summary>
+
+Jede Zeile kann jeden Block aufnehmen. Es wird in allen Zeilen gleichzeitig das Tag verglichen.
+</details>
+
+<details><summary>Cache 128 Zeilen à 8 Worte: Adresse $000188FF. Index und Offset?</summary>
+
+Zeilenadresse $311F, Index $1F, Tag $62, Offset 7 (letztes Wort der Zeile).
+</details>

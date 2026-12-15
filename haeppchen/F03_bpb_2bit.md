@@ -32,3 +32,29 @@ Rechne den Sprung aus F02 (Verhalten N T T T N T T N, Startzustand 00) mit dem 2
 
 ## Klausur
 **F23 F7/F8** (2-Bit-Tabelle, Vorteil gegenüber 1 Bit), F26 F6.
+
+## Kurzfragen
+<details><summary>Welchen Vorteil hat ein 2-Bit-Predictor gegenüber einem 1-Bit-Predictor? (F23 A1 F7)</summary>
+
+Eine einmalige Abweichung vom Regelfall ändert die Vorhersage nicht. Pro Abweichung gibt es nur eine Fehlvorhersage statt zwei.
+</details>
+
+<details><summary>Ein Eintrag steht auf 01. Der Sprung verzweigt. Neuer Zustand?</summary>
+
+**11** (nicht 10): Aus dem Übergangszustand 01 geht es bei *taken* direkt in den stabilen Zustand 11.
+</details>
+
+<details><summary>Ein Eintrag steht auf 10. Der Sprung verzweigt nicht. Neuer Zustand?</summary>
+
+**00**: Aus dem Übergangszustand 10 geht es bei *not taken* direkt in den stabilen Zustand 00.
+</details>
+
+<details><summary>Welche Zustände sagen „taken“ voraus?</summary>
+
+11 und 10 (das obere Bit).
+</details>
+
+<details><summary>Lohnt sich ein 3- oder 4-Bit-Predictor?</summary>
+
+Nein, laut Skript keine Vorteile gegenüber 2 Bit.
+</details>

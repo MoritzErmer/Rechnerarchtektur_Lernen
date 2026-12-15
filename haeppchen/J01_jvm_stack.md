@@ -1,6 +1,6 @@
 # J01 · Die JVM als Stackmaschine
 
-7 min · zurück: [I09](I09_vliw_simd.md) · weiter: [J02](J02_speicherverwaltung.md)
+7 min · zurück: [I10](I10_value_prediction_trace.md) · weiter: [J02](J02_speicherverwaltung.md)
 
 ## Ziel
 Einen Ausdruck in Befehle für eine Stackmaschine übersetzen und von Hand ausführen.
@@ -39,3 +39,29 @@ istore 4
 
 ## Klausur
 Skript Kap. 4.2, F20 A2 (Code für eine Nulladressmaschine erzeugen).
+
+## Kurzfragen
+<details><summary>Warum nennt man die JVM eine Nulladressmaschine?</summary>
+
+Arithmetische Befehle haben keine Operandenadressen, sie beziehen sich implizit auf den Operandenstapel.
+</details>
+
+<details><summary>Warum braucht die JVM Garbage Collection?</summary>
+
+Es gibt Befehle zum Erzeugen von Objekten und Arrays, aber keine zum Löschen.
+</details>
+
+<details><summary>Was steht im Constant Pool?</summary>
+
+Konstanten (Zahlen, Strings), Klassennamen, Feld- und Methodenreferenzen. Befehle verweisen per Index darauf.
+</details>
+
+<details><summary>Welche Prüfungen macht die JVM zur Laufzeit?</summary>
+
+Arraygrenzen, Dereferenzieren von Null-Zeigern, Typkompatibilität (wenn erst zur Laufzeit möglich).
+</details>
+
+<details><summary>Was bedeutet „abstrakter Prozessor“?</summary>
+
+Die Spezifikation legt nur die Schnittstelle (Befehlssatz, Verhalten) fest, nicht wie sie implementiert wird.
+</details>

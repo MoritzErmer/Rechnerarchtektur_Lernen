@@ -42,3 +42,24 @@ Der Simulator bestätigt das: `./sim.sh am_rechner/aufgaben/e04_takte.s` zeigt 8
 
 ## Klausur
 In jeder Klausur: **H18, F19 F4, F20 F6, F21 F5, F23 F2, F24 A2 F5, F25 A2 F5, F26**. Das wichtigste Rezept des ganzen Fachs.
+
+## Kurzfragen
+<details><summary>Wie viele Straftakte kostet ein verzweigender bedingter Sprung ohne Sprungvorhersage?</summary>
+
+2 Takte (Entscheidung in EX, zwei bereits geholte Befehle werden verworfen).
+</details>
+
+<details><summary>Wie viele Straftakte kosten bra und jmp ohne Sprungvorhersage?</summary>
+
+`bra`/`bsr`: 1 Takt (Ziel in DC bekannt). `jmp`/`jsr`: 2 Takte (Ziel erst in EX bekannt).
+</details>
+
+<details><summary>Was bedeutet „Canceling Branches“?</summary>
+
+Die Pipeline holt nach einem Sprung einfach die folgenden Befehle (predict not taken). Verzweigt der Sprung, werden diese Befehle annulliert. Das kostet die Straftakte.
+</details>
+
+<details><summary>Wie setzt sich die Taktzahl einer Iteration zusammen?</summary>
+
+Anzahl ausgeführter Befehle auf dem Pfad + Read-after-Load-Bubbles + Straftakte der verzweigenden Sprünge.
+</details>

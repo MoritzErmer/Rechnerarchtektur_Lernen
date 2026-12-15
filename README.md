@@ -67,6 +67,7 @@ Erklärung** – Wiederholung ist der eigentliche Lerneffekt.
 | E05 | [Umsortieren versteckt die Bubble](haeppchen/E05_umsortieren.md) | 7 min |
 | E06 | [Kopf- oder fußgesteuert: was ist schneller?](haeppchen/E06_kopf_fuss_takte.md) | 7 min |
 | E07 | [Control Flow Graph und Basic Blocks](haeppchen/E07_cfg.md) | 7 min |
+| E08 | [Best case, worst case und Gesamtzeit](haeppchen/E08_best_worst_case.md) | 8 min |
 
 ## Block F – Sprungvorhersage
 | | Häppchen | Dauer |
@@ -88,6 +89,7 @@ Erklärung** – Wiederholung ist der eigentliche Lerneffekt.
 | G05 | [Schreiben: Write Through, Copy Back, Write Allocate](haeppchen/G05_schreibstrategien.md) | 7 min |
 | G06 | [Die drei Cs: warum ein Miss passiert](haeppchen/G06_drei_cs.md) | 6 min |
 | G07 | [Ausführungszeit mit Cache-Misses](haeppchen/G07_cache_leistung.md) | 7 min |
+| G08 | [Cache-Inhalt von Hand verfolgen ⭐](haeppchen/G08_cache_von_hand.md) | 15 min |
 
 ## Block H – Virtueller Speicher
 | | Häppchen | Dauer |
@@ -109,6 +111,7 @@ Erklärung** – Wiederholung ist der eigentliche Lerneffekt.
 | I07 | [Reorder Buffer und Spekulation](haeppchen/I07_reorder_buffer.md) | 9 min |
 | I08 | [Store-Buffer und Abhängigkeiten über den Speicher](haeppchen/I08_store_buffer.md) | 10 min |
 | I09 | [VLIW und SIMD](haeppchen/I09_vliw_simd.md) | 8 min |
+| I10 | [Value Prediction und Trace Cache](haeppchen/I10_value_prediction_trace.md) | 8 min |
 
 ## Block J – Laufzeitsysteme
 | | Häppchen | Dauer |
