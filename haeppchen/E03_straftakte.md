@@ -29,5 +29,20 @@ Beim Verlassen verzweigt `beq`: **2 Straftakte**.
 Deshalb sind fußgesteuerte Schleifen oft schneller: Dort verzweigt nur der eine bedingte Sprung am Ende (2 Straftakte), dafür entfällt `bra`. Ob sich das lohnt, zeigt E06.
 </details>
 
+## Check
+? Schleife aus 5 Befehlen ohne Wartetakte, letzter Befehl bne verzweigt (klassische Pipeline). Takte pro Iteration?
+= 7 ±0
+> 5 Befehle + 2 Straftakte für den verzweigenden bedingten Sprung
+
+? Wie viele Straftakte kostet ein bra?
+= 1 ±0
+> Ziel steht schon in DC fest.
+
+? Ein bedingter Sprung verzweigt nicht. Straftakte?
+- [x] 0
+- [ ] 1
+- [ ] 2
+> Always predict not taken: nicht verzweigen ist gratis.
+
 ## Klausur
 **F26 A2 F3** (Straftakte jedes Sprungs), **F26 A1 F4** (Sprungarten), B04.
