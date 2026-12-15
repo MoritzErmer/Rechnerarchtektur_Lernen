@@ -1,6 +1,6 @@
 # E07 · Control Flow Graph und Basic Blocks
 
-7 min · zurück: [E06](E06_kopf_fuss_takte.md) · weiter: [F01](F01_statisch.md)
+7 min · zurück: [E06](E06_kopf_fuss_takte.md) · weiter: [E08](E08_best_worst_case.md)
 
 ## Ziel
 Ein Programm in Basic Blocks zerlegen und den Control Flow Graph zeichnen.
@@ -39,3 +39,19 @@ Kanten: {1} → {2}; {2} → {3–7} (nicht verzweigt) und {2} → {8} (verzweig
 
 ## Klausur
 **F19 F5, F20 F2, F21 F2, F23 A2 F5, F25 A2 F2, H18 F5:** CFG zeichnen kommt in fast jeder Klausur.
+
+## Kurzfragen
+<details><summary>Was ist ein Basic Block?</summary>
+
+Eine Befehlsfolge mit genau einem Eingang (erster Befehl) und einem Ausgang (letzter Befehl): kein Sprungziel mitten drin, kein Sprung vor dem Ende.
+</details>
+
+<details><summary>Wo beginnt ein neuer Basic Block?</summary>
+
+Am Programmanfang, an jedem Sprungziel und beim Befehl direkt nach einem Sprungbefehl.
+</details>
+
+<details><summary>Warum sind große Basic Blocks gut für das Scheduling?</summary>
+
+Innerhalb eines Basic Blocks dürfen Befehle frei (nur durch Datenabhängigkeiten beschränkt) umsortiert und parallel ausgeführt werden. Mehr Befehle pro Block = mehr Parallelität.
+</details>

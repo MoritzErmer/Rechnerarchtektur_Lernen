@@ -27,3 +27,29 @@ Der Cache aus G03 (64 Wörter, 4 Wörter pro Zeile) wird 2-fach mengenassoziativ
 
 ## Klausur
 Skript Kap. 2.2.3/2.2.4, F23 A2 (Pseudo-LRU), Ü1 (LRU).
+
+## Kurzfragen
+<details><summary>Wie viele Bits braucht LRU pro Satz bei 2 Wegen?</summary>
+
+Ein Bit: Es zeigt auf den Weg, der als nächstes ersetzt wird.
+</details>
+
+<details><summary>Wie viele Bits braucht Pseudo-LRU pro Satz bei 4 Wegen?</summary>
+
+Drei Bits, als Binärbaum (eines für die Hälfte, je eines pro Hälfte).
+</details>
+
+<details><summary>Vorteil satzassoziativ gegenüber direct mapped?</summary>
+
+Weniger adressbedingte Konflikte (Conflict Misses), weil ein Block in mehreren Wegen liegen kann.
+</details>
+
+<details><summary>Vorteil satzassoziativ gegenüber vollassoziativ?</summary>
+
+Wesentlich effizienter implementierbar: nur m Tag-Vergleicher statt einer pro Zeile, LRU für kleine m billig.
+</details>
+
+<details><summary>Wie werden die PLRU-Bits bei einem Zugriff auf Weg 2 gesetzt?</summary>
+
+b0 zeigt nach links (weg von der rechten Hälfte), b2 zeigt auf Weg 3. b1 bleibt.
+</details>

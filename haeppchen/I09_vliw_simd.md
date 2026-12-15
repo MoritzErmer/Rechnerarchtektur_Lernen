@@ -1,6 +1,6 @@
 # I09 · VLIW und SIMD
 
-8 min · zurück: [I08](I08_store_buffer.md) · weiter: [J01](J01_jvm_stack.md)
+8 min · zurück: [I08](I08_store_buffer.md) · weiter: [I10](I10_value_prediction_trace.md)
 
 ## Ziel
 Zwei weitere Wege zu Parallelität kennen: viele Operationen pro Befehlswort und eine Operation auf vielen Daten.

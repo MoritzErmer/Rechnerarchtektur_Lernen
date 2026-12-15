@@ -38,3 +38,34 @@ Achtung bei 7: `r5` kommt von 6, nicht von 1. Gezählt wird nur der letzte Schre
 
 ## Klausur
 In fast jeder Klausur: **F19 F6, F22 F4/F5, F23 A2 F7, F24 A2 F7, F25 F12, H18 F6/F7**.
+
+## Kurzfragen
+<details><summary>Was ist eine Antiabhängigkeit?</summary>
+
+WAR: Ein späterer Befehl schreibt ein Register, das ein früherer Befehl noch lesen muss.
+</details>
+
+<details><summary>Was ist eine Ausgangsabhängigkeit?</summary>
+
+WAW: Zwei Befehle schreiben dasselbe Register, die Reihenfolge der Schreibvorgänge muss erhalten bleiben.
+</details>
+
+<details><summary>Welche Abhängigkeiten lassen sich durch Register Renaming entfernen?</summary>
+
+Nur WAR und WAW (Namensabhängigkeiten). RAW ist echt, der Wert fließt tatsächlich.
+</details>
+
+<details><summary>Dürfen zwei Befehle, die nur über WAR verbunden sind, im selben Takt ausgeführt werden? (F21 A1 F6a)</summary>
+
+Ja. Der frühere Befehl liest seine Operanden zu Beginn, der spätere schreibt erst am Ende.
+</details>
+
+<details><summary>Warum darf ein Befehl, der über RAW von einem anderen abhängt, nicht in dieselbe Gruppe? (F21 A1 F6b)</summary>
+
+Er braucht das Ergebnis, das der andere erst im selben Takt berechnet.
+</details>
+
+<details><summary>Was ist der kritische Pfad im Abhängigkeitsgraphen?</summary>
+
+Der längste Pfad über RAW-Kanten (mit Latenzen). Er bestimmt die minimale Ausführungszeit bei unendlich vielen Ausführungseinheiten.
+</details>

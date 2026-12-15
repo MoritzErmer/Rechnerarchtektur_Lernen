@@ -29,3 +29,29 @@ Ist der Hit jeweils auf zeitliche oder räumliche Lokalität zurückzuführen? (
 
 ## Klausur
 **F24 F6, F25 F10:** „Ist der Hit auf zeitliche oder räumliche Lokalität zurückzuführen?“
+
+## Kurzfragen
+<details><summary>Was ist zeitliche Lokalität?</summary>
+
+Auf ein Speicherwort, auf das zugegriffen wurde, wird mit hoher Wahrscheinlichkeit bald wieder zugegriffen.
+</details>
+
+<details><summary>Was ist räumliche Lokalität?</summary>
+
+Nach einem Zugriff wird mit hoher Wahrscheinlichkeit bald auf benachbarte Speicherworte zugegriffen. Deshalb lädt ein Cache ganze Zeilen.
+</details>
+
+<details><summary>Welche Nutzkapazität hat ein Cache mit 4 Zeilen zu je 4 Worten? (F25 A1 F6a)</summary>
+
+16 Worte bzw. 64 Byte.
+</details>
+
+<details><summary>Wie viele Zeilen hat ein Cache mit 1024 Worten Nutzkapazität und 8 Worten pro Zeile? (F24 A1 F2a)</summary>
+
+1024 / 8 = 128 Zeilen.
+</details>
+
+<details><summary>Warum hat ein Befehl wie `add` keinen Zugriff auf den Daten-Cache, aber auf den Befehls-Cache?</summary>
+
+Jeder Befehl muss aus dem Speicher geholt werden (Befehls-Cache). Auf Daten im Speicher greifen nur Load- und Store-Befehle zu.
+</details>

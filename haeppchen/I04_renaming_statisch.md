@@ -39,3 +39,9 @@ Regeln:
 
 ## Klausur
 **F19 F8, F23 A2 F8** (statisches Register Renaming), F21 F9 (wann es nichts bringt).
+
+## Kurzfragen
+<details><summary>Warum bringt statisches Register Renaming bei einer reinen RAW-Kette keinen Vorteil? (F21 A1 F9)</summary>
+
+Renaming entfernt nur Namensabhängigkeiten (WAR, WAW). Wird das Scheduling von RAW begrenzt, bleibt alles gleich.
+</details>

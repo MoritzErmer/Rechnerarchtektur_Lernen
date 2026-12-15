@@ -38,3 +38,24 @@ Befehls- und Datencache: je direct-mapped, wortadressiert, 16 Zeilen à 4 Wörte
 
 ## Klausur
 Stil von **F24 A1 F2–F6**, **F26 A2 F5–F8**. Feldbreiten und Hit-Rate-Formel wie in den Musterlösungen.
+
+## Kurzfragen
+<details><summary>Ein Unterprogramm beginnt bei $000188FF, Cache 128 Zeilen à 8 Worte. Was ist an der ersten Zeile besonders? (F24 A1 F3)</summary>
+
+Die Adresse hat Offset 7: Nur das letzte Wort der Zeile (Index $1F, Tag $62) gehört zum Unterprogramm.
+</details>
+
+<details><summary>Wie viele Befehlsspeicherzugriffe macht eine Schleife mit 9 Befehlen bei L − 2 Durchläufen?</summary>
+
+9 · (L − 2), jeder ausgeführte Befehl wird einmal geholt.
+</details>
+
+<details><summary>Wie viele Worte belegt ein Programmfragment im Programmspeicher?</summary>
+
+So viele Worte wie Befehle (jeder IKR-RISC-II-Befehl ist ein Wort). Daten und Pseudobefehle, die zu mehreren Befehlen werden, gesondert zählen.
+</details>
+
+<details><summary>Warum ist die Trefferquote eines Befehls-Caches bei Schleifen sehr hoch?</summary>
+
+Die Schleifenbefehle werden immer wieder geholt (zeitliche Lokalität), nur der erste Durchlauf verursacht Misses.
+</details>

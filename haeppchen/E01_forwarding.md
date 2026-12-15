@@ -40,3 +40,24 @@ Kein Befehl muss warten: Nur Ladeergebnisse verursachen Wartetakte.
 
 ## Klausur
 **H18 F2, F20 F5, F21 F4:** „Welche Befehle forwarden einen Operanden aus dem Pipeline-Register hinter der Execute-Stufe?“
+
+## Kurzfragen
+<details><summary>Was ist Forwarding?</summary>
+
+Ein Ergebnis wird aus einem Pipeline-Register (hinter EX oder ME) direkt an den Eingang der ALU geführt, bevor es in WB ins Register geschrieben ist. So müssen abhängige ALU-Befehle nicht warten.
+</details>
+
+<details><summary>Ein ALU-Befehl braucht das Ergebnis des direkt davor stehenden ALU-Befehls. Wie viele Takte Verlust?</summary>
+
+Keinen. Der Wert kommt per Forwarding aus dem Pipeline-Register hinter EX.
+</details>
+
+<details><summary>Ab welchem Abstand braucht ein Befehl kein Forwarding mehr?</summary>
+
+Ab drei Befehlen Abstand (zwei Befehle dazwischen): Dann ist der Erzeuger in WB, während der Verbraucher in DC den Registersatz liest, und der Wert ist rechtzeitig im Register.
+</details>
+
+<details><summary>Kann Umsortieren ein Programm ohne Load-Befehle auf der klassischen 5-Stufen-Pipeline schneller machen? (F21 A1 F4)</summary>
+
+Nein. Ohne Loads gibt es keine Read-after-Load-Bubbles, alle anderen Abhängigkeiten löst Forwarding ohne Verlust. Es gibt keine Latenz, die man verbergen könnte.
+</details>

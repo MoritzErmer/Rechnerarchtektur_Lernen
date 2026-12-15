@@ -48,3 +48,24 @@ Schreibweise: Pro Zeile ein Takt, darin die Zeilennummern der parallel ausgefüh
 
 ## Klausur
 **F21 F6/F7, F22 F6, F23 A2 F9, F24 A2 F9/F12** (Schedule mit minimaler Ausführungszeit).
+
+## Kurzfragen
+<details><summary>Was ist statisches Scheduling?</summary>
+
+Der Compiler legt fest, welche Befehle parallel ausgeführt werden. Die Hardware prüft keine Abhängigkeiten.
+</details>
+
+<details><summary>Warum können ein bedingter Sprung und ein nachfolgender Befehl parallel ausgeführt werden? Was braucht der Prozessor dafür? (F21 A1 F6c)</summary>
+
+Beide sind gleichzeitig in ihren Execute-Stufen. Verzweigt der Sprung, darf der nachfolgende Befehl den architekturellen Zustand nicht ändern (kein Register, kein Speicher schreiben).
+</details>
+
+<details><summary>Kann Umsortieren eine klassische 5-Stufen-Pipeline beschleunigen, wenn es keine Load-Befehle gibt? (F21 A1 F4c)</summary>
+
+Nein. Ohne Loads gibt es keine Latenzen (RAL), die man durch Umsortieren verbergen könnte, Forwarding löst alles andere.
+</details>
+
+<details><summary>Wie viele Takte braucht ein Schedule mit unendlich vielen Einheiten mindestens?</summary>
+
+So viele, wie der kritische Pfad im Abhängigkeitsgraphen lang ist (Latenzen aufsummiert).
+</details>

@@ -39,3 +39,24 @@ Der BPB-Eintrag des Sprungs in Zeile 4 ist anfangs 0.
 
 ## Klausur
 **F23 F6** (Tabelle mit den Einträgen nach jeder Iteration), F21 F4.
+
+## Kurzfragen
+<details><summary>Warum hat ein Branch Prediction Buffer keine Tags?</summary>
+
+Er ist bewusst billig: Er speichert nur 1 oder 2 Bit pro Eintrag. Ohne Tag weiß er nicht sicher, ob ein Eintrag zum aktuellen Sprung gehört. Eine Kollision liefert dann eben eine schlechtere Vorhersage, aber kein falsches Ergebnis.
+</details>
+
+<details><summary>Welches Problem hat ein 1-Bit-Predictor bei Schleifensprüngen?</summary>
+
+Eine einmalige Abweichung (Schleifenende) ändert sofort das Bit: Beim Verlassen und beim nächsten Wiedereintritt in die Schleife wird je einmal falsch vorhergesagt, also zweimal pro Abweichung.
+</details>
+
+<details><summary>Nenne vier Verfahren der statischen Sprungvorhersage.</summary>
+
+Always not taken, always taken, implizit (Rückwärtssprünge taken, Vorwärtssprünge not taken) und explizit (Befehlsvarianten „branch likely“/„branch unlikely“ vom Compiler gewählt).
+</details>
+
+<details><summary>Wie viele Straftakte kostet ein Sprung mit dynamischer Vorhersage?</summary>
+
+Richtig vorhergesagt 0, falsch vorhergesagt 2 (die Entscheidung fällt erst in EX).
+</details>

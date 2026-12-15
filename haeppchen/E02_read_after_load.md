@@ -38,3 +38,24 @@ Zusammen 2 Bubbles.
 
 ## Klausur
 **F20 F4, F21 F2, F25 A2 F4:** „Welcher Befehl muss einen Takt auf seinen Operanden warten?“
+
+## Kurzfragen
+<details><summary>Wann entsteht eine Read-after-Load-Bubble?</summary>
+
+Wenn der Befehl **direkt nach** einem Load das geladene Register in EX braucht. Der Wert ist erst nach ME verfügbar: 1 Takt Wartezeit.
+</details>
+
+<details><summary>Kostet ldd r5 := (r1,0) direkt gefolgt von std (r2,0) := r5 einen Takt?</summary>
+
+Nein (Store after Load): `std` braucht den Wert erst in ME, er wird dorthin geforwardet.
+</details>
+
+<details><summary>Wie kann man eine Read-after-Load-Latenz durch Optimierung des Programmcodes verbergen? (F25 A2 F6)</summary>
+
+Durch Umsortieren (statisches Scheduling): einen unabhängigen Befehl zwischen Load und Verbraucher schieben.
+</details>
+
+<details><summary>Was darf ein Befehl beim Umsortieren nicht überspringen?</summary>
+
+Befehle, mit denen er über ein Register abhängig ist (RAW, WAR, WAW), und Sprünge, wenn sich dadurch ändert, wann er ausgeführt wird.
+</details>

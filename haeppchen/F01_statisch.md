@@ -1,6 +1,6 @@
 # F01 · Statische Sprungvorhersage
 
-5 min · zurück: [E07](E07_cfg.md) · weiter: [F02](F02_bpb_1bit.md)
+5 min · zurück: [E08](E08_best_worst_case.md) · weiter: [F02](F02_bpb_1bit.md)
 
 ## Ziel
 Die vier statischen Verfahren kennen und sagen, wann sie wie gut sind.
@@ -30,3 +30,19 @@ Beide Schleifensprünge werden also gut vorhergesagt. Schwierig sind nur datenab
 
 ## Klausur
 Skript Kap. 3.1.1. Gut zu kombinieren mit F23 F4 („welche Sprünge lassen sich gut vorhersagen?“).
+
+## Kurzfragen
+<details><summary>Warum lassen sich Sprünge in if-Anweisungen auf Daten oft schlecht vorhersagen?</summary>
+
+Ihr Verhalten ist datenabhängig und hat oft keine Vorzugsrichtung, die Vergangenheit sagt wenig über die nächste Ausführung.
+</details>
+
+<details><summary>Warum profitiert ein Abbruchtest am Kopf einer Schleife kaum von einer Sprungvorhersage?</summary>
+
+Er verzweigt ohnehin fast nie; die Pipeline holt ohne Vorhersage sowieso den Fall-Through. Nur beim Schleifenende gibt es Straftakte, und die sagt auch der Predictor falsch voraus.
+</details>
+
+<details><summary>Warum wirkt sich ein schlecht vorhersagbarer Sprung in einem superskalaren Out-of-Order-Prozessor besonders stark aus? (F23 A2 F11)</summary>
+
+Bei jeder Fehlvorhersage müssen alle nachfolgenden „in-flight“-Befehle (in Ausführungseinheiten, Reservation Stations, Reorder-Buffer) gelöscht werden. Das kostet viele Takte.
+</details>

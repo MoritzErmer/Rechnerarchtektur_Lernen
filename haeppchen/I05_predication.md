@@ -40,3 +40,29 @@ Ersetzt werden kann nur der **Vorwärtssprung `bne` über einen Befehl**. Der Sc
 
 ## Klausur
 **F21 F10–F12, F23 A2 F12–F15, F24 A2 F10/F11, F26 A1 F8** (Predication), C04.
+
+## Kurzfragen
+<details><summary>Wofür verwendet man bedingte Befehle und welche Vorteile bringen sie? (F21 A1 F10a)</summary>
+
+if/else ohne bedingte Sprünge (if-Conversion). Sprungabhängigkeiten werden Datenabhängigkeiten, Basic Blocks werden größer, schlecht vorhersagbare Sprünge fallen weg.
+</details>
+
+<details><summary>Welches Problem gibt es auf ISA-Ebene bei bedingten Befehlen? (F21 A1 F10b, F23 A2 F15)</summary>
+
+Jeder Befehl braucht einen weiteren (meist vierten) Registeroperanden für das Prädikat, also z. B. 5 Bit mehr. Das passt nicht in 32-Bit-Befehlsworte mit 32 Registern.
+</details>
+
+<details><summary>Warum kann der Schleifensprung nicht durch bedingte Befehle ersetzt werden? (F23 A2 F12)</summary>
+
+Er prüft die Schleifenbedingung und bestimmt die Anzahl der Durchläufe. Nur if-then-else-Sprünge lassen sich ersetzen.
+</details>
+
+<details><summary>Warum bringt ein bedingter Befehl manchmal nur die Straftakte als Vorteil? (F21 A1 F12)</summary>
+
+Wenn Datenabhängigkeiten die Parallelität begrenzen, nützt der größere Basic Block nichts, es bleibt nur der Wegfall der Sprung-Straftakte.
+</details>
+
+<details><summary>Warum werden if-Sprünge oft falsch vorhergesagt?</summary>
+
+Sie hängen von Daten ab und haben oft keine Vorzugsrichtung (anders als Schleifensprünge).
+</details>

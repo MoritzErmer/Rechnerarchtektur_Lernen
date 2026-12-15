@@ -27,3 +27,29 @@ Ein Schleifenrumpf enthält drei bedingte Sprünge an den Adressen $105, $107, $
 
 ## Klausur
 **F21 F4, F23 F5** (Größe N bzw. M bestimmen), F21 F9/F10 (BTC-Signale hit, index, target).
+
+## Kurzfragen
+<details><summary>Was speichert ein Eintrag im Branch Target Cache?</summary>
+
+Valid-Bit, Tag (obere Bits der Sprungadresse) und das vorhergesagte Sprungziel (Predicted PC).
+</details>
+
+<details><summary>Was bedeutet ein Miss im Branch Target Cache?</summary>
+
+Vorhersage *not taken*: Die Pipeline holt den nächsten Befehl (PC + 1).
+</details>
+
+<details><summary>Warum wählt man den BPB oft größer als den BTC? (F23 A1 F5c)</summary>
+
+In den BPB müssen alle bedingten Sprünge, nicht nur die verzweigenden. Außerdem ist ein BPB billiger (kein Tag, kein Sprungziel, nur 1–2 Bit).
+</details>
+
+<details><summary>Spielt die Startadresse eines Programms für die Kollisionsfreiheit im BPB eine Rolle? (F21 A2 F4b)</summary>
+
+Nein, nur die Abstände der Sprungbefehle zueinander.
+</details>
+
+<details><summary>Warum kostet ein richtig vorhergesagter Sprung mit reinem BPB trotzdem einen Takt?</summary>
+
+Das Sprungziel ist erst in DC bekannt. Erst der Branch Target Cache liefert das Ziel schon in IF.
+</details>

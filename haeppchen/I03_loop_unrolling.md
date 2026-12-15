@@ -41,3 +41,24 @@ Keine Bubble: Zwischen jedem Load und seiner Verwendung steht ein anderer Befehl
 
 ## Klausur
 **F21 F8** (Loop Unrolling anwenden und bewerten).
+
+## Kurzfragen
+<details><summary>Warum eignet sich eine Schleife mit konstant 32 Iterationen gut für Loop Unrolling? (F21 A1 F8a)</summary>
+
+Die Anzahl der Iterationen ist konstant und gerade (auch durch 4, 8, 16 teilbar), es braucht keine Restschleife.
+</details>
+
+<details><summary>Warum bringt Loop Unrolling manchmal kaum etwas? (F21 A1 F8e)</summary>
+
+Wenn echte Datenabhängigkeiten (RAW) zwischen den Iterationen die Parallelität begrenzen.
+</details>
+
+<details><summary>Was sind die Vorteile von Loop Unrolling?</summary>
+
+Weniger Schleifen-Overhead (Zähler, Sprünge, Straftakte), größerer Basic Block mit mehr Befehlen zum Parallelisieren.
+</details>
+
+<details><summary>Was kostet Loop Unrolling?</summary>
+
+Mehr Programmspeicher, mehr Register (für Renaming), eine Restschleife, wenn die Iterationszahl nicht durch k teilbar ist.
+</details>

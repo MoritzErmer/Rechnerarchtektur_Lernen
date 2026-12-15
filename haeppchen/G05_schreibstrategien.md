@@ -30,3 +30,29 @@ Ein reiner Befehlscache wird nie beschrieben: Er braucht kein Dirty-Bit.
 
 ## Klausur
 **F25 F6** (Write Through oder Copy Back? Begründung), **F26 A2 F6** (braucht der Cache Dirty-Bits?).
+
+## Kurzfragen
+<details><summary>Woran erkennt man an einem Cache-Bild, dass Copy Back verwendet wird? (F25 A1 F6b)</summary>
+
+Der Cache hat Dirty-Bits. Sie kennzeichnen Worte, die aktueller sind als im Hauptspeicher.
+</details>
+
+<details><summary>Welchen Vorteil haben vier Dirty-Bits pro Zeile gegenüber einem? (F25 A1 F6d)</summary>
+
+Beim Ersetzen muss nicht immer die ganze Zeile zurückgeschrieben werden, sondern nur die geänderten Worte.
+</details>
+
+<details><summary>Benötigt ein Write-Back-Cache Dirty-Bits? (F26 A2 F6)</summary>
+
+Ja. Sonst wüsste man beim Verdrängen nicht, ob die Zeile in den Hauptspeicher zurückgeschrieben werden muss.
+</details>
+
+<details><summary>Was macht Write Allocate bei einem Store-Miss?</summary>
+
+Die Zeile wird zuerst in den Cache geladen und dann im Cache beschrieben.
+</details>
+
+<details><summary>Nachteil von Write Through?</summary>
+
+Jeder Store erzeugt einen Hauptspeicherzugriff, viel Busverkehr. Abhilfe: Schreibpuffer.
+</details>

@@ -47,3 +47,29 @@ x9  bne  x8,loop
 
 ## Klausur
 **F19 F9/F10, F20 F7, F22 F7/F8, F23 A2 F10, F24 A2 F13, F25 F13, F25 A2 F8/F9**.
+
+## Kurzfragen
+<details><summary>Wie berücksichtigt eine out-of-order-Implementierung RAW, WAR und WAW über Register? (F24 A1 F7)</summary>
+
+RAW über Register Renaming und Reservation Stations: Befehle warten, bis ihre Operanden verfügbar sind. WAR und WAW sind Namensabhängigkeiten und existieren nach dynamischem Renaming nicht mehr.
+</details>
+
+<details><summary>Warum brauchen auch Sprungbefehle einen Namen?</summary>
+
+Der Name ist mit einer Ressource verbunden (Reservation Station, Reorder-Buffer-Eintrag), die auch Befehle ohne Zielregister brauchen.
+</details>
+
+<details><summary>Was ersetzt bei Tomasulo die Forwarding-Multiplexer der 5-Stufen-Pipeline? (H20 A2 F12a)</summary>
+
+Multiplexer in den Reservation Stations: Stimmt der Name eines Operanden mit einem Ergebnis auf dem CDB überein, wird der Name durch den Wert ersetzt.
+</details>
+
+<details><summary>Warum lässt sich Tomasulo nicht auf Speicherabhängigkeiten anwenden? (F26 A2 F9b)</summary>
+
+Die Speicheradresse ist beim Dekodieren unbekannt (im Gegensatz zur Registernummer), also kann man sie dort nicht umbenennen.
+</details>
+
+<details><summary>Wozu verwendet man Register Renaming? (F25 A1 F14a)</summary>
+
+Um Namensabhängigkeiten (WAR, WAW) aufzulösen.
+</details>
