@@ -55,3 +55,11 @@ Wie im Skript, Kap. 1.4 (klassische 5-Stufen-Pipeline IF–DC–EX–ME–WB):
 - Caches idealisiert: jeder Speicherzugriff 1 Takt
 
 Nicht modelliert (kommt in späteren Blöcken): Cache Misses, 2-Bit-Sprungvorhersage, Superskalarität.
+
+## Aufgaben mit Testfällen
+In [`aufgaben/`](aufgaben/) liegen die Musterlösungen der Programmier- und Taktaufgaben aus den Blöcken E, I, K, U und W.
+Jede Datei enthält Testfälle als Kommentar (`; @test r1=$100, r2=3 => r1=5, m[$200]=7`).
+Alle auf einmal prüfen:
+```bash
+node am_rechner/aufgaben/alle_testen.js
+```

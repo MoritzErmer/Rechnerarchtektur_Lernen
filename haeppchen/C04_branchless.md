@@ -1,6 +1,6 @@
 # C04 · Branchless: Masken statt Sprünge ⭐
 
-⏱️ 6 min · zurück: [C03](C03_registertabelle.md) · weiter: Block D (folgt)
+⏱️ 6 min · zurück: [C03](C03_registertabelle.md) · weiter: [D01](D01_latenz_durchsatz.md)
 
 ## 🎯 Ziel
 Verstehen, wie man ein `if` ohne Sprungbefehl ausdrückt und warum das schneller *oder* langsamer sein kann.

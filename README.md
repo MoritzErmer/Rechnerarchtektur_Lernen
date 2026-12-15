@@ -48,18 +48,134 @@ Erklärung** – Wiederholung ist der eigentliche Lerneffekt.
 | C03 | [Registertabelle tracen](haeppchen/C03_registertabelle.md) | ⭐ Werte pro Iteration |
 | C04 | [Branchless Programming](haeppchen/C04_branchless.md) | ⭐ Masken statt Sprünge |
 
-## 🔜 Als Nächstes geplant
-- **D – Pipelining:** Latenz/Durchsatz/CPI, die 5 Stufen IF–DC–EX–ME–WB, Amdahl, RISC-Designprinzipien
-- **E – Hazards und Takte zählen:** Forwarding, Read-after-Load-Bubble, Canceling Branches,
-  ⭐ Rezept „Takte pro Iteration“, Umsortieren
-- **F – Sprungvorhersage:** Branch Target Cache, ⭐ 2-Bit-Zähler-Zustandsfolgen, Return Address Stack, Predication
-- **G – Caches:** Lokalität, ⭐ Tag/Index/Offset, Assoziativität & LRU, Write-Back/-Allocate & Dirty-Bit,
-  ⭐ die 3Cs, Ausführungszeit mit Misses
-- **H – Virtueller Speicher:** Seiten, Seitentabelle, TLB
-- **I – Superskalar:** RAW/WAR/WAW, ⭐ Abhängigkeitsgraph, Loop Unrolling, VLIW, Register Renaming,
-  Tomasulo, Reorder Buffer, Spekulation, Store-/Load-Buffer
-- **J – Laufzeitsysteme:** JVM als Stackmaschine, Referenzzählung, Garbage Collection
-- **K – Klausur-Training:** komplette Klausuraufgaben in Häppchen zerlegt
+## Block D – Pipelining
+| | Häppchen | Dauer |
+|---|---|---|
+| D01 | [Pipelining: Latenz und Durchsatz](haeppchen/D01_latenz_durchsatz.md) | 5 min |
+| D02 | [Die 5 Stufen IF, DC, EX, ME, WB](haeppchen/D02_fuenf_stufen.md) | 6 min |
+| D03 | [Gesetz von Amdahl](haeppchen/D03_amdahl.md) | 5 min |
+| D04 | [Warum RISC so aussieht, wie es aussieht](haeppchen/D04_risc_prinzipien.md) | 5 min |
+| D05 | [Ein Pipeline-Diagramm zeichnen](haeppchen/D05_pipeline_diagramm.md) | 6 min |
+
+## Block E – Hazards und Takte zählen
+| | Häppchen | Dauer |
+|---|---|---|
+| E01 | [Forwarding: woher kommt der Wert?](haeppchen/E01_forwarding.md) | 7 min |
+| E02 | [Read after Load und Store after Load](haeppchen/E02_read_after_load.md) | 6 min |
+| E03 | [Straftakte von Sprüngen](haeppchen/E03_straftakte.md) | 5 min |
+| E04 | [Rezept: Takte pro Iteration](haeppchen/E04_takte_pro_iteration.md) | 8 min |
+| E05 | [Umsortieren versteckt die Bubble](haeppchen/E05_umsortieren.md) | 7 min |
+| E06 | [Kopf- oder fußgesteuert: was ist schneller?](haeppchen/E06_kopf_fuss_takte.md) | 7 min |
+| E07 | [Control Flow Graph und Basic Blocks](haeppchen/E07_cfg.md) | 7 min |
+
+## Block F – Sprungvorhersage
+| | Häppchen | Dauer |
+|---|---|---|
+| F01 | [Statische Sprungvorhersage](haeppchen/F01_statisch.md) | 5 min |
+| F02 | [1-Bit Branch Prediction Buffer](haeppchen/F02_bpb_1bit.md) | 8 min |
+| F03 | [2-Bit-Predictor](haeppchen/F03_bpb_2bit.md) | 8 min |
+| F04 | [Correlating Branch Predictor](haeppchen/F04_correlating.md) | 7 min |
+| F05 | [Branch Target Cache](haeppchen/F05_btc.md) | 7 min |
+| F06 | [Return Address Stack](haeppchen/F06_ras.md) | 5 min |
+
+## Block G – Caches
+| | Häppchen | Dauer |
+|---|---|---|
+| G01 | [Speicherhierarchie und Lokalität](haeppchen/G01_lokalitaet.md) | 5 min |
+| G02 | [Tag, Index, Offset ausrechnen](haeppchen/G02_tag_index_offset.md) | 8 min |
+| G03 | [Hit oder Miss: eine Zugriffsfolge durchspielen](haeppchen/G03_hit_miss_folge.md) | 10 min |
+| G04 | [Mengenassoziativ, vollassoziativ und LRU](haeppchen/G04_assoziativ.md) | 7 min |
+| G05 | [Schreiben: Write Through, Copy Back, Write Allocate](haeppchen/G05_schreibstrategien.md) | 7 min |
+| G06 | [Die drei Cs: warum ein Miss passiert](haeppchen/G06_drei_cs.md) | 6 min |
+| G07 | [Ausführungszeit mit Cache-Misses](haeppchen/G07_cache_leistung.md) | 7 min |
+
+## Block H – Virtueller Speicher
+| | Häppchen | Dauer |
+|---|---|---|
+| H01 | [Seiten, Rahmen und Adressumsetzung](haeppchen/H01_seiten.md) | 7 min |
+| H02 | [Große Seitentabellen: Baum oder invertiert](haeppchen/H02_seitentabellen.md) | 6 min |
+| H03 | [TLB: der Cache für Adressumsetzungen](haeppchen/H03_tlb.md) | 6 min |
+| H04 | [Cache und TLB parallel nutzen](haeppchen/H04_cache_tlb_parallel.md) | 6 min |
+
+## Block I – Superskalare Prozessoren
+| | Häppchen | Dauer |
+|---|---|---|
+| I01 | [RAW, WAR, WAW und der Abhängigkeitsgraph](haeppchen/I01_abhaengigkeiten.md) | 10 min |
+| I02 | [Statischer Schedule](haeppchen/I02_statischer_schedule.md) | 10 min |
+| I03 | [Loop Unrolling](haeppchen/I03_loop_unrolling.md) | 8 min |
+| I04 | [Statisches Register Renaming](haeppchen/I04_renaming_statisch.md) | 8 min |
+| I05 | [Bedingte Befehle (Predication)](haeppchen/I05_predication.md) | 8 min |
+| I06 | [Dynamisches Scheduling und Register Renaming nach Tomasulo](haeppchen/I06_tomasulo.md) | 10 min |
+| I07 | [Reorder Buffer und Spekulation](haeppchen/I07_reorder_buffer.md) | 9 min |
+| I08 | [Store-Buffer und Abhängigkeiten über den Speicher](haeppchen/I08_store_buffer.md) | 10 min |
+| I09 | [VLIW und SIMD](haeppchen/I09_vliw_simd.md) | 8 min |
+
+## Block J – Laufzeitsysteme
+| | Häppchen | Dauer |
+|---|---|---|
+| J01 | [Die JVM als Stackmaschine](haeppchen/J01_jvm_stack.md) | 7 min |
+| J02 | [Statisch, Stapel, Heap](haeppchen/J02_speicherverwaltung.md) | 6 min |
+| J03 | [Mark-Sweep mit Mark-Stack](haeppchen/J03_mark_sweep.md) | 10 min |
+| J04 | [Tri-Color-Marking und Barrieren](haeppchen/J04_tricolor.md) | 8 min |
+| J05 | [Referenzzählung](haeppchen/J05_referenzzaehlung.md) | 8 min |
+
+## Block K – Klausurtraining
+Eigene Aufgaben im Stil der Altklausuren, jeweils mehrere Fragen wie in der Prüfung. Taktzahlen mit dem Simulator geprüft.
+
+| | Häppchen | Dauer |
+|---|---|---|
+| K01 | [Klausurtraining: Suchen in einem Array](haeppchen/K01_suche_takte.md) | 15 min |
+| K02 | [Klausurtraining: Sprungvorhersage durchgerechnet](haeppchen/K02_vorhersage_komplett.md) | 15 min |
+| K03 | [Klausurtraining: Befehls- und Datencache](haeppchen/K03_cache_komplett.md) | 15 min |
+| K04 | [Klausurtraining: Abhängigkeiten, Renaming, dynamischer Schedule](haeppchen/K04_renaming_komplett.md) | 15 min |
+| K05 | [Klausurtraining: Abhängigkeiten über den Speicher](haeppchen/K05_speicher_abh.md) | 12 min |
+| K06 | [Klausurtraining: Sprünge loswerden](haeppchen/K06_branchless_komplett.md) | 12 min |
+| K07 | [Klausurtraining: Garbage Collection](haeppchen/K07_gc_komplett.md) | 15 min |
+
+## Block U – Übungen nachgebaut
+Übung 0 (Stapel, Konventionen, streq), Praktische Übung 0 (Game of Life), Übung 1 (Pipeline, LRU),
+Praktische Übung 1 (2048), alles auf dem IKR RISC II.
+
+| | Häppchen | Dauer |
+|---|---|---|
+| U01 | [Warum Unterprogramme einen Stapel brauchen](haeppchen/U01_stapel_warum.md) | 5 min |
+| U02 | [Wer sichert die Register?](haeppchen/U02_caller_callee.md) | 5 min |
+| U03 | [streq: zwei Strings vergleichen](haeppchen/U03_streq.md) | 10 min |
+| U04 | [Unterprogramm ruft Unterprogramm](haeppchen/U04_stapel_risc.md) | 12 min |
+| U05 | [Game of Life: eine Zelle](haeppchen/U05_gol_zelle.md) | 12 min |
+| U06 | [Game of Life: ganze Runden](haeppchen/U06_gol_runde.md) | 15 min |
+| U07 | [Datenabhängigkeiten im FIR-Filter](haeppchen/U07_pipeline_abh.md) | 10 min |
+| U08 | [Superpipeline: schneller getaktet, mehr Wartezeit](haeppchen/U08_superpipeline.md) | 12 min |
+| U09 | [LRU-Liste von Hand](haeppchen/U09_lru_hand.md) | 6 min |
+| U10 | [LRU in Assembler](haeppchen/U10_lru_asm.md) | 15 min |
+| U11 | [init und test_lru](haeppchen/U11_lru_test.md) | 12 min |
+| U12 | [2048: Spielfeld zeichnen](haeppchen/U12_2048_draw.md) | 12 min |
+| U13 | [2048: Zufall ohne Sprünge](haeppchen/U13_2048_lfsr.md) | 10 min |
+| U14 | [2048: Steine aufrücken](haeppchen/U14_2048_compact.md) | 12 min |
+| U15 | [2048: Vereinigen und ganzer Zug](haeppchen/U15_2048_zug.md) | 18 min |
+| U16 | [2048: neuen Stein setzen](haeppchen/U16_2048_spawn.md) | 15 min |
+
+## Block W – Werkstatt: komplett selbst programmieren
+Nur Schnittstelle und Beschreibung, das Programm schreibst du ganz selbst.
+
+| | Häppchen | Dauer |
+|---|---|---|
+| W01 | [Werkstatt: Programme komplett selbst schreiben](haeppchen/W01_werkstatt_start.md) | 5 min |
+| W02 | [Maximum eines Arrays](haeppchen/W02_maximum.md) | 8 min |
+| W03 | [Länge eines Strings](haeppchen/W03_strlen.md) | 6 min |
+| W04 | [Zeichen in einem String zählen](haeppchen/W04_zaehle.md) | 7 min |
+| W05 | [Array umdrehen](haeppchen/W05_umdrehen.md) | 10 min |
+| W06 | [Multiplizieren ohne Multiplizierbefehl](haeppchen/W06_mulu.md) | 10 min |
+| W07 | [Division mit Rest](haeppchen/W07_divu.md) | 14 min |
+| W08 | [Bits zählen und Parität](haeppchen/W08_popcount.md) | 7 min |
+| W09 | [Bubble Sort](haeppchen/W09_bubblesort.md) | 15 min |
+| W10 | [Binäre Suche](haeppchen/W10_binsuche.md) | 12 min |
+| W11 | [Rekursion: Fibonacci](haeppchen/W11_fib_rekursiv.md) | 15 min |
+| W12 | [kgV aus drei Unterprogrammen](haeppchen/W12_kgv.md) | 18 min |
+| W13 | [64-Bit-Addition](haeppchen/W13_add64.md) | 6 min |
+| W14 | [Text in Zahl umwandeln](haeppchen/W14_atoi.md) | 12 min |
+| W15 | [Sieb des Eratosthenes](haeppchen/W15_sieb.md) | 15 min |
+| W16 | [Matrixmultiplikation](haeppchen/W16_matmul.md) | 25 min |
 
 ---
 

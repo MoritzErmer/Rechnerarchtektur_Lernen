@@ -1,0 +1,36 @@
+# G02 · Tag, Index, Offset ausrechnen
+
+8 min · zurück: [G01](G01_lokalitaet.md) · weiter: [G03](G03_hit_miss_folge.md)
+
+## Ziel
+Eine Adresse für einen Direct-Mapped Cache in Tag, Index und Offset zerlegen.
+
+## Erklärung
+**Direct-Mapped Cache**: Jede Adresse kann nur in **einer** Zeile liegen. Die Adresse wird zerlegt:
+
+| Tag | Index | Offset |
+|---|---|---|
+
+- **Offset**: Wort in der Zeile. Bits = log₂(Wörter pro Zeile).
+- **Index**: welche Zeile. Bits = log₂(Anzahl Zeilen), Zeilen = Kapazität / Zeilengröße.
+- **Tag**: der Rest. Wird in der Zeile gespeichert und beim Zugriff verglichen.
+
+Beim IKR RISC II ist der Speicher **wortadressiert**: Der Offset zählt Wörter, nicht Bytes (A03).
+
+Beispiel aus F24 (sinngemäß): 1024 Wörter Kapazität, 8 Wörter pro Zeile, 32-Bit-Adressen → 128 Zeilen, Offset 3, Index 7, Tag 22 Bit.
+
+## Aufgabe
+Ein Cache hat 4096 Wörter Kapazität und 16 Wörter pro Zeile, Adressen sind 32 Bit breit (wortadressiert).
+1. Wie viele Zeilen hat er? Wie breit sind Tag, Index und Offset?
+2. Zerlege die Adresse $00012345.
+3. Ein Programm liegt ab $000188F0 und ist 40 Befehle lang. In welchen Zeilen (Index) liegt es?
+
+<details><summary>Lösung</summary>
+
+1. 4096 / 16 = **256 Zeilen**. Offset **4**, Index **8**, Tag 32 − 12 = **20 Bit**.
+2. $12345: Offset = $5, Index = $34, Tag = $00012 (einfach die Hex-Ziffern abteilen: die letzte Ziffer ist der Offset, die zwei davor der Index).
+3. $188F0 … $18917: Index $8F (Offset 0–F), $90 (ganz), $91 (Offset 0–7). Also **3 Zeilen**: $8F, $90, $91, jeweils Tag $00018.
+</details>
+
+## Klausur
+**F24 F2/F3/F5** (Zeilen, Feldbreiten, Index und Tag von Programm und Daten), **F26 A2 F5**, F25 F6.
